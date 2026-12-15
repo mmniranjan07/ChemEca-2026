@@ -1,4 +1,5 @@
 import React from 'react';
+import BondBackdrop from '../components/BondBackdrop';
 import Card from '../components/Card';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion';
 
@@ -65,50 +66,52 @@ const teamSections = [
   {
     title: 'Research & Development',
     members: [
-      { name: 'Om Gaur', position: 'Member', image: omGaur },
-      { name: 'Dharshana D', position: 'Member', image: dharshanaD },
-      { name: 'Gopala Zanwar', position: 'Member', image: gopalaZanwar },
-      { name: 'Tanush Goyal', position: 'Member', image: tanushGoyal },
-      { name: 'Rudransh Golhani', position: 'Member', image: rudranshGolhani },
+      { name: 'Om Gaur', position: 'Engineer', image: omGaur },
+      { name: 'Dharshana D', position: 'Engineer', image: dharshanaD },
+      { name: 'Gopala Zanwar', position: 'Engineer', image: gopalaZanwar },
+      { name: 'Tanush Goyal', position: 'Engineer', image: tanushGoyal },
+      { name: 'Rudransh Golhani', position: 'Engineer', image: rudranshGolhani },
     ],
   },
   {
     title: 'Process Simulation',
     members: [
-      { name: 'Ishaan Ganesh', position: 'Member', image: ishaanGanesh },
-      { name: 'Tanvi Sarode', position: 'Member', image: tanviSarode },
-      { name: 'Eshan Bansal', position: 'Member', image: eshanBansal },
-      { name: 'Aishwarya Bobade', position: 'Member', image: aishwaryaBobade },
-      { name: 'Navneet Kumar', position: 'Member', image: navneetKumar },
+      { name: 'Ishaan Ganesh', position: 'Engineer', image: ishaanGanesh },
+      { name: 'Tanvi Sarode', position: 'Engineer', image: tanviSarode },
+      { name: 'Eshan Bansal', position: 'Engineer', image: eshanBansal },
+      { name: 'Aishwarya Bobade', position: 'Engineer', image: aishwaryaBobade },
+      { name: 'Navneet Kumar', position: 'Engineer', image: navneetKumar },
     ],
   },
   {
     title: 'Design & Control',
     members: [
-      { name: 'David Banjare', position: 'Member', image: davidBanjare },
-      { name: 'Anubhav Das', position: 'Member', image: anubhavDas },
-      { name: 'Paritosh Tupkary', position: 'Member', image: paritoshTupkary },
-      { name: 'Aarav Kapadia', position: 'Member', image: aaravKapadia },
-      { name: 'Arnav Singh', position: 'Member', image: arnavSingh },
-      { name: 'Priyam Mehta', position: 'Member', image: priyamMehta },
-      { name: 'Shlok Bharatkumar Patel', position: 'Member', image: shlokPatel },
+      { name: 'David Banjare', position: 'Engineer', image: davidBanjare },
+      { name: 'Anubhav Das', position: 'Engineer', image: anubhavDas },
+      { name: 'Paritosh Tupkary', position: 'Engineer', image: paritoshTupkary },
+      { name: 'Aarav Kapadia', position: 'Engineer', image: aaravKapadia },
+      { name: 'Arnav Singh', position: 'Engineer', image: arnavSingh },
+      { name: 'Priyam Mehta', position: 'Engineer', image: priyamMehta },
+      { name: 'Shlok Bharatkumar Patel', position: 'Engineer', image: shlokPatel },
     ],
   },
   {
     title: 'Business & Media',
     members: [
-      { name: 'Arnav Ganguly', position: 'Member', image: arnavGanguly },
-      { name: 'Aditya Singla', position: 'Member', image: adityaSingla },
-      { name: 'Samidha Landge', position: 'Member', image: samidhaLandge },
-      { name: 'Sanjana P S', position: 'Member', image: sanjanaPS },
-      { name: 'M M Niranjan', position: 'Member', image: mmNiranjan },
-      { name: 'Harshit Goplani', position: 'Member', image: harshitGoplani },
+      { name: 'Arnav Ganguly', position: 'Associate', image: arnavGanguly },
+      { name: 'Aditya Singla', position: 'Associate', image: adityaSingla },
+      { name: 'Samidha Landge', position: 'Associate', image: samidhaLandge },
+      { name: 'Sanjana P S', position: 'Associate', image: sanjanaPS },
+      { name: 'M M Niranjan', position: 'Associate', image: mmNiranjan },
+      { name: 'Harshit Goplani', position: 'Associate', image: harshitGoplani },
     ],
   },
 ];
 
 const Team = () => (
-  <div className='page-container pb-16 pt-32 md:pt-40'>
+  <div className='relative'>
+  <BondBackdrop />
+  <div className='page-container relative pb-16 pt-32 md:pt-40'>
     <Reveal className='mx-auto max-w-2xl text-center'>
       <p className='eyebrow mb-4'>2026–27</p>
       <h1 className='heading-lg'>Our Team</h1>
@@ -132,6 +135,7 @@ const Team = () => (
         </RevealGroup>
       </section>
     ))}
+  </div>
   </div>
 );
 

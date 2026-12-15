@@ -101,3 +101,18 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Slow drift for the background molecules */
+@layer utilities {
+  .bond-float {
+    transform: rotate(var(--r, 0deg)) scale(var(--s, 1));
+    animation: bond-float 14s ease-in-out infinite;
+  }
+  @keyframes bond-float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)) scale(var(--s, 1)); }
+    50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg)) scale(var(--s, 1)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bond-float { animation: none; }
+  }
+}
