@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-accent text-canvas;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+/* ---------- Shared building blocks ---------- */
+@layer components {
+  /* Centered page column */
+  .page-container {
+    @apply w-full max-w-page mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Page / section headings */
+  .heading-xl {
+    @apply font-display font-bold tracking-tight leading-[1.05] text-4xl sm:text-6xl lg:text-7xl;
+  }
+  .heading-lg {
+    @apply font-display font-bold tracking-tight text-3xl sm:text-4xl md:text-5xl text-center;
+  }
+  .heading-md {
+    @apply font-display font-semibold text-2xl md:text-3xl text-accent;
+  }
+  .eyebrow {
+    @apply font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-accent;
+  }
+
+  /* Body copy */
+  .body-text {
+    @apply text-base md:text-lg leading-relaxed text-zinc-300;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl bg-surface border border-line shadow-lg shadow-black/20;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-black/30;
+  }
+
+  /* Accent link and button */
+  .link-accent {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-wider text-canvas transition duration-300 hover:bg-accent-strong hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-16 md:py-24;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+/* Visible outline for keyboard users (not shown on mouse click) */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
