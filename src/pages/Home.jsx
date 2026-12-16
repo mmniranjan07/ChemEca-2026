@@ -8,14 +8,13 @@ import HoverCard from '../components/HoverCard';
 import heroDesktop from '../assets/BG.jpg';
 import heroMobile from '../assets/BGphone.jpg';
 import missionBg from '../assets/BG4.jpg';
-import { galleryPhotos, oacrcCertificate, OACRC_SECTION_ID } from '../data/updates2026';
+import { galleryTop, galleryBottom, oacrcCertificate, OACRC_SECTION_ID } from '../data/updates2026';
 import I1 from '../assets/sub/Research.jpg';
 import I2 from '../assets/sub/Process.jpg';
 import I3 from '../assets/sub/Controls.jpg';
 import I4 from '../assets/sub/Business.jpg';
 
 const ease = [0.22, 1, 0.36, 1];
-const gallery = galleryPhotos;
 
 const subsystems = [
   { title: 'Research & Development', path: 'Research', image: I1, points: ['Adsorbent Modification', 'Utilization', 'Data Analysis'] },
@@ -198,8 +197,8 @@ const Home = () => {
           <h2 className='heading-lg'>Life at ChemEca</h2>
         </Reveal>
         <div className='mt-12 space-y-4'>
-          <Carousel images={gallery} />
-          <Carousel images={gallery} reverse label='Team ChemEca gallery, second row' />
+          <Carousel images={galleryTop} />
+          <Carousel images={galleryBottom} reverse label='Team ChemEca gallery, second row' />
         </div>
       </section>
     </>

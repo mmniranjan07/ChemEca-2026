@@ -9,9 +9,9 @@ const Carousel = ({ images, reverse = false, className = '', label = 'Team ChemE
       <div className={`track ${reverse ? 'reverse' : ''}`}>
         {[0, 1].map((copy) =>
           images.map((image, index) => {
-            const { src, alt, wide } = typeof image === 'string' ? { src: image } : image;
+            const { src, alt } = typeof image === 'string' ? { src: image } : image;
             return (
-            <div className={`item ${wide ? 'wide' : ''}`} key={`${copy}-${index}`} aria-hidden={copy === 1 ? 'true' : undefined}>
+            <div className='item' key={`${copy}-${index}`} aria-hidden={copy === 1 ? 'true' : undefined}>
               <img
                 src={src}
                 alt={copy === 0 ? alt || `${label} photo ${index + 1}` : ''}
