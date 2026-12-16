@@ -34,10 +34,8 @@ const oacrcAchievement = {
   image: oacrcCertificate,
   imageAlt: 'OACRC 2026 Honourable Mention announcement with the certificate awarded to Indian Institute of Technology Bombay for its HVAC Integrated Direct Air Carbon Capture Unit',
   paragraphs: [
-    'Representing IIT Bombay on a global stage, Team ChemEca has been awarded an Honourable Mention at the OpenAir Carbon Removal Challenge (OACRC) 2026 for its work on HVAC-Integrated Direct Air Capture (DAC).',
-    'The challenge brings together teams working on practical approaches to carbon removal, with a focus on developing technologies that can contribute to meaningful emissions reduction at scale. Team ChemEca’s work explores the integration of Direct Air Capture with HVAC systems, aiming to use existing air-conditioning infrastructure as a pathway for capturing CO₂ from indoor air.',
-    'Among 33 participating teams from around the world, Team ChemEca was recognised among the Top 8 teams worldwide, receiving an Honourable Mention for its work on the HVAC-Integrated DAC system.',
-    'The recognition reflects the team’s continued efforts across research, engineering and system integration, bringing together different disciplines to explore how carbon removal technologies can move beyond the laboratory and towards practical applications. For Team ChemEca, this milestone is another step in its journey to develop engineering solutions at the intersection of carbon removal, climate technology and sustainable infrastructure.',
+    'Representing IIT Bombay, Team ChemEca received an Honourable Mention at the OpenAir Carbon Removal Challenge (OACRC) 2026, placing in the Top 8 of 33 teams worldwide for its HVAC-Integrated Direct Air Capture (DAC) system.',
+    'The system uses existing air-conditioning infrastructure to capture CO₂ from indoor air, a practical route to carbon removal at scale. The recognition reflects the team’s work across research, engineering and system integration, and marks another step in taking carbon removal from the lab into real buildings.',
   ],
 };
 

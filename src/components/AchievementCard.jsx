@@ -47,7 +47,7 @@ const AchievementCard = ({ id, image, imageAlt, badge, title, paragraphs, eyebro
 
     <div className='mt-8 max-w-3xl space-y-4'>
       {paragraphs.map((p, i) => (
-        <p key={i} className={i === 0 ? 'text-lg leading-relaxed text-ink' : 'body-text text-base'}>
+        <p key={i} className={i === 0 ? 'text-base leading-relaxed text-ink' : 'body-text text-base'}>
           {p}
         </p>
       ))}
