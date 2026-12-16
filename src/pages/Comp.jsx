@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { FiAward } from 'react-icons/fi';
 import AchievementCard from '../components/AchievementCard';
 import { oacrcCertificate, OACRC_SECTION_ID } from '../data/updates2026';
 import CompCard from '../components/CompCard';
@@ -64,16 +65,27 @@ const Comp = () => {
     </Reveal>
     <RevealGroup className='mx-auto mt-12 max-w-5xl space-y-6' stagger={0.12}>
       {competitions.map((c) => (
-        <React.Fragment key={c.title}>
-          <RevealItem>
+        <RevealItem key={c.title}>
+          {c.title === 'OpenAir Carbon Removal Challenge' ? (
+            // The competition and our result in it, shown as one connected card
+            <section
+              aria-label='OpenAir Carbon Removal Challenge and our Honourable Mention'
+              className='overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-b from-surface via-surface to-accent/10 shadow-[0_0_60px_-20px_rgba(94,234,212,0.35)]'
+            >
+              <CompCard title={c.title} about={c.about} image={c.image} bare />
+              <div className='flex items-center gap-4 px-6 md:px-10' aria-hidden='true'>
+                <span className='h-px flex-1 bg-gradient-to-r from-transparent to-accent/50' />
+                <span className='flex items-center gap-2 rounded-full border border-accent/40 bg-canvas px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent'>
+                  <FiAward /> Our result
+                </span>
+                <span className='h-px flex-1 bg-gradient-to-l from-transparent to-accent/50' />
+              </div>
+              <AchievementCard {...oacrcAchievement} eyebrow='OACRC 2026' embedded />
+            </section>
+          ) : (
             <CompCard title={c.title} about={c.about} image={c.image} />
-          </RevealItem>
-          {c.title === 'OpenAir Carbon Removal Challenge' && (
-            <RevealItem>
-              <AchievementCard {...oacrcAchievement} />
-            </RevealItem>
           )}
-        </React.Fragment>
+        </RevealItem>
       ))}
     </RevealGroup>
   </div>

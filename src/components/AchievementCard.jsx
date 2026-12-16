@@ -8,14 +8,18 @@ const stats = [
 ];
 
 // Highlighted write-up for an award, shown open (no accordion).
-const AchievementCard = ({ id, image, imageAlt, badge, title, paragraphs }) => (
+const AchievementCard = ({ id, image, imageAlt, badge, title, paragraphs, eyebrow = 'Achievement', embedded = false }) => (
   <article
     id={id}
     aria-labelledby={`${id}-title`}
-    className='relative scroll-mt-28 overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-br from-surface via-surface to-accent/10 p-6 shadow-[0_0_60px_-20px_rgba(94,234,212,0.35)] md:p-10'
+    className={
+      embedded
+        ? 'relative scroll-mt-28 p-6 md:p-10'
+        : 'relative scroll-mt-28 overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-br from-surface via-surface to-accent/10 p-6 shadow-[0_0_60px_-20px_rgba(94,234,212,0.35)] md:p-10'
+    }
   >
     <p className='eyebrow mb-4 flex items-center gap-2'>
-      <FiAward aria-hidden='true' className='text-base' /> Achievement
+      <FiAward aria-hidden='true' className='text-base' /> {eyebrow}
     </p>
     <h2 id={`${id}-title`} className='font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl'>
       {title}
