@@ -2,8 +2,8 @@ import React from 'react';
 import SubsystemPage from '../components/SubsystemPage';
 import hero from '../assets/business.jpeg';
 import ttb from '../assets/Havc.webp';
-import tca from '../assets/zoom_meet.jpeg';
 import colab from '../assets/group_photo.jpg';
+import { ideasCohortPhoto } from '../data/updates2026';
 
 const sections = [
   {
@@ -14,9 +14,9 @@ const sections = [
   },
   {
     title: 'Ideas Cohort',
-    image: tca,
+    image: ideasCohortPhoto,
     photo: true,
-    alt: 'Ideas Cohort online session',
+    alt: 'Team ChemEca members at an Ideas Cohort meet',
     text: 'A comprehensive analysis is conducted to assess the economic and technical feasibility of the project. This includes evaluating production costs, scalability, market demand, and the return on investment (ROI). Technical performance data is combined with financial metrics to create a balanced view of the technology’s commercial prospects.',
   },
   {

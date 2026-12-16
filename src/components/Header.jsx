@@ -13,7 +13,7 @@ const subsystems = [
 
 const links = [
   { to: '/Team', label: 'Our Team' },
-  { to: '/Comp', label: 'Competitions' },
+  { to: '/Comp', label: 'Competitions & Achievements' },
   { to: '/Contact', label: 'Contact' },
 ];
 

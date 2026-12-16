@@ -15,7 +15,7 @@ const quickLinks = [
   { to: '/Controls', label: 'Design & Control' },
   { to: '/Business', label: 'Business & Media' },
   { to: '/Team', label: 'Our Team' },
-  { to: '/Comp', label: 'Competitions' },
+  { to: '/Comp', label: 'Competitions & Achievements' },
 ];
 
 const Footer = () => {

@@ -1,25 +1,21 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
-import { FiArrowDown, FiArrowRight } from 'react-icons/fi';
+import { FiArrowDown, FiArrowRight, FiAward } from 'react-icons/fi';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion';
 import Carousel from '../components/Carousel';
 import HoverCard from '../components/HoverCard';
 import heroDesktop from '../assets/BG.jpg';
 import heroMobile from '../assets/BGphone.jpg';
 import missionBg from '../assets/BG4.jpg';
-import img1 from '../assets/gallery/img1.jpg';
-import img2 from '../assets/gallery/img2.jpg';
-import img3 from '../assets/gallery/img3.jpg';
-import img4 from '../assets/gallery/img4.jpg';
-import img5 from '../assets/gallery/img5.jpg';
+import { galleryPhotos, oacrcCertificate, OACRC_SECTION_ID } from '../data/updates2026';
 import I1 from '../assets/sub/Research.jpg';
 import I2 from '../assets/sub/Process.jpg';
 import I3 from '../assets/sub/Controls.jpg';
 import I4 from '../assets/sub/Business.jpg';
 
 const ease = [0.22, 1, 0.36, 1];
-const gallery = [img1, img2, img3, img4, img5];
+const gallery = galleryPhotos;
 
 const subsystems = [
   { title: 'Research & Development', path: 'Research', image: I1, points: ['Adsorbent Modification', 'Utilization', 'Data Analysis'] },
@@ -141,6 +137,42 @@ const Home = () => {
             existing ventilation infrastructure, we seek to create an energy-efficient and scalable solution
             for climate-conscious buildings.
           </p>
+        </Reveal>
+      </section>
+
+      {/* Achievement spotlight */}
+      <section className='page-container pb-4' aria-labelledby='spotlight-heading'>
+        <Reveal>
+          <article className='relative overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-br from-surface via-surface to-accent/10 shadow-[0_0_60px_-20px_rgba(94,234,212,0.35)]'>
+            <div className='grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:p-10'>
+              <div className='overflow-hidden rounded-2xl ring-1 ring-white/10'>
+                <img
+                  src={oacrcCertificate}
+                  alt='Team ChemEca receives an Honourable Mention at the OpenAir Carbon Removal Challenge 2026, with the certificate awarded to IIT Bombay'
+                  loading='lazy'
+                  decoding='async'
+                  className='aspect-[911/465] w-full object-cover'
+                />
+              </div>
+              <div>
+                <p className='eyebrow mb-4 flex items-center gap-2'>
+                  <FiAward aria-hidden='true' className='text-base' /> Achievement spotlight
+                </p>
+                <h2 id='spotlight-heading' className='font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl'>
+                  Honourable Mention — OpenAir Carbon Removal Challenge (OACRC) 2026{' '}
+                  <span className='text-muted' aria-hidden='true'>|</span>{' '}
+                  <span className='text-accent'>Top 8 Teams Worldwide</span>
+                </h2>
+                <p className='body-text mt-4'>
+                  Team ChemEca represented IIT Bombay and was recognised among the top 8 of 33 teams worldwide for
+                  its HVAC-Integrated Direct Air Capture (DAC) system, which captures CO₂ using existing air-conditioning infrastructure.
+                </p>
+                <Link to={`/Comp?section=${OACRC_SECTION_ID}`} className='btn-primary mt-8'>
+                  Read More <FiArrowRight aria-hidden='true' />
+                </Link>
+              </div>
+            </div>
+          </article>
         </Reveal>
       </section>
 

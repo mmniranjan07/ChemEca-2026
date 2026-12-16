@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import AchievementCard from '../components/AchievementCard';
+import { oacrcCertificate, OACRC_SECTION_ID } from '../data/updates2026';
 import CompCard from '../components/CompCard';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion';
 import OCC from '../assets/Occ.webp';
@@ -23,20 +26,58 @@ const competitions = [
   },
 ];
 
-const Comp = () => (
+const oacrcAchievement = {
+  id: OACRC_SECTION_ID,
+  title: 'Honourable Mention — OpenAir Carbon Removal Challenge (OACRC) 2026',
+  badge: 'Top 8 Teams Worldwide (Out of 33 Participating Teams)',
+  image: oacrcCertificate,
+  imageAlt: 'OACRC 2026 Honourable Mention announcement with the certificate awarded to Indian Institute of Technology Bombay for its HVAC Integrated Direct Air Carbon Capture Unit',
+  paragraphs: [
+    'Representing IIT Bombay on a global stage, Team ChemEca has been awarded an Honourable Mention at the OpenAir Carbon Removal Challenge (OACRC) 2026 for its work on HVAC-Integrated Direct Air Capture (DAC).',
+    'The challenge brings together teams working on practical approaches to carbon removal, with a focus on developing technologies that can contribute to meaningful emissions reduction at scale. Team ChemEca’s work explores the integration of Direct Air Capture with HVAC systems, aiming to use existing air-conditioning infrastructure as a pathway for capturing CO₂ from indoor air.',
+    'Among 33 participating teams from around the world, Team ChemEca was recognised among the Top 8 teams worldwide, receiving an Honourable Mention for its work on the HVAC-Integrated DAC system.',
+    'The recognition reflects the team’s continued efforts across research, engineering and system integration, bringing together different disciplines to explore how carbon removal technologies can move beyond the laboratory and towards practical applications. For Team ChemEca, this milestone is another step in its journey to develop engineering solutions at the intersection of carbon removal, climate technology and sustainable infrastructure.',
+  ],
+};
+
+// Scroll to a section named in the URL (?section=...), once the page transition has finished.
+function useScrollToSection() {
+  const [params] = useSearchParams();
+  const target = params.get('section');
+  useEffect(() => {
+    if (!target) return undefined;
+    const timer = setTimeout(() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, 650);
+    return () => clearTimeout(timer);
+  }, [target]);
+}
+
+const Comp = () => {
+  useScrollToSection();
+  return (
   <div className='page-container pb-16 pt-32 md:pt-40'>
     <Reveal className='mx-auto max-w-2xl text-center'>
       <p className='eyebrow mb-4'>Where we compete</p>
-      <h1 className='heading-lg'>Competitions</h1>
+      <h1 className='heading-lg'>Competitions &amp; Achievements</h1>
     </Reveal>
     <RevealGroup className='mx-auto mt-12 max-w-5xl space-y-6' stagger={0.12}>
       {competitions.map((c) => (
-        <RevealItem key={c.title}>
-          <CompCard title={c.title} about={c.about} image={c.image} />
-        </RevealItem>
+        <React.Fragment key={c.title}>
+          <RevealItem>
+            <CompCard title={c.title} about={c.about} image={c.image} />
+          </RevealItem>
+          {c.title === 'OpenAir Carbon Removal Challenge' && (
+            <RevealItem>
+              <AchievementCard {...oacrcAchievement} />
+            </RevealItem>
+          )}
+        </React.Fragment>
       ))}
     </RevealGroup>
   </div>
-);
+  );
+};
 
 export default Comp;
