@@ -20,7 +20,7 @@ export const galleryBottom = [
   { src: `${dir}gallery-7-gsc-demo.jpg`, alt: 'Team members with the capture setup at GSC phase 2' },
   { src: `${dir}gallery-8-gsc-visitors.jpg`, alt: 'Visitors gathered around the team at GSC phase 2' },
   { src: `${dir}gallery-9-team-session.jpg`, alt: 'Team ChemEca session in a classroom' },
-  { src: `${dir}gallery-10-team-tee.jpg`, alt: 'Team ChemEca T-shirt: Catalysing Reactions into Reality' },
+  { src: `${dir}gallery-10-team-classroom.jpg`, alt: 'Team ChemEca members together in a classroom' },
   { src: `${dir}gallery-11-team-2026.jpg`, alt: 'Team ChemEca members, 2026' },
 ];
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import BondBackdrop from '../components/BondBackdrop';
 import Card from '../components/Card';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion';
 
@@ -109,9 +108,7 @@ const teamSections = [
 ];
 
 const Team = () => (
-  <div className='relative'>
-  <BondBackdrop />
-  <div className='page-container relative pb-16 pt-32 md:pt-40'>
+  <div className='page-container pb-16 pt-32 md:pt-40'>
     <Reveal className='mx-auto max-w-2xl text-center'>
       <p className='eyebrow mb-4'>2026–27</p>
       <h1 className='heading-lg'>Our Team</h1>
@@ -135,7 +132,6 @@ const Team = () => (
         </RevealGroup>
       </section>
     ))}
-  </div>
   </div>
 );
 

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import BondBackdrop from './components/BondBackdrop';
 import { PageTransition } from './components/motion';
 import { BackToTop, ScrollProgress } from './components/ScrollUI';
 
@@ -50,22 +51,26 @@ const App = () => {
       <Header />
       <AnimatePresence mode='wait' onExitComplete={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
         <PageTransition key={location.pathname}>
-          <main id='main'>
-            <Suspense fallback={<PageFallback />}>
-              <Routes location={location}>
-                <Route path='/' element={<Home />} />
-                <Route path='/Home' element={<Home />} />
-                <Route path='/Comp' element={<Comp />} />
-                <Route path='/Team' element={<Team />} />
-                <Route path='/Contact' element={<Contact />} />
-                <Route path='/Process' element={<Process />} />
-                <Route path='/Research' element={<Research />} />
-                <Route path='/Business' element={<Business />} />
-                <Route path='/Controls' element={<Controls />} />
-                <Route path='*' element={<Navigate to='/' replace />} />
-              </Routes>
-            </Suspense>
-          </main>
+          <div className='relative'>
+            {/* Faint molecules behind every page; they show through the blank areas */}
+            <BondBackdrop />
+            <main id='main' className='relative'>
+              <Suspense fallback={<PageFallback />}>
+                <Routes location={location}>
+                  <Route path='/' element={<Home />} />
+                  <Route path='/Home' element={<Home />} />
+                  <Route path='/Comp' element={<Comp />} />
+                  <Route path='/Team' element={<Team />} />
+                  <Route path='/Contact' element={<Contact />} />
+                  <Route path='/Process' element={<Process />} />
+                  <Route path='/Research' element={<Research />} />
+                  <Route path='/Business' element={<Business />} />
+                  <Route path='/Controls' element={<Controls />} />
+                  <Route path='*' element={<Navigate to='/' replace />} />
+                </Routes>
+              </Suspense>
+            </main>
+          </div>
           <Footer />
         </PageTransition>
       </AnimatePresence>

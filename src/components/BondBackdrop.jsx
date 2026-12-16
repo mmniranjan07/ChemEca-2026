@@ -1,3 +1,5 @@
+import React, { useEffect, useRef, useState } from 'react';
+
 // Decorative molecule clusters for page backgrounds, styled after the
 // bonded "atoms" in the ChemEca logo. Purely visual: hidden from screen readers.
 
@@ -28,17 +30,43 @@ const molecules = {
   },
 };
 
-// Where each cluster sits on the page, as a share of the page height.
-const placements = [
-  { m: 'ring', top: '3%', left: '-3%', scale: 1.1, rotate: -12, delay: 0 },
-  { m: 'chain', top: '9%', right: '-2%', scale: 1, rotate: 18, delay: 2 },
-  { m: 'branch', top: '27%', left: '4%', scale: 0.8, rotate: 30, delay: 4 },
-  { m: 'ring', top: '38%', right: '1%', scale: 0.85, rotate: 8, delay: 1 },
-  { m: 'chain', top: '55%', left: '-4%', scale: 1.05, rotate: -20, delay: 3 },
-  { m: 'branch', top: '67%', right: '5%', scale: 1, rotate: -15, delay: 5 },
-  { m: 'ring', top: '82%', left: '2%', scale: 0.9, rotate: 22, delay: 2 },
-  { m: 'chain', top: '90%', right: '-3%', scale: 0.9, rotate: -6, delay: 0 },
-];
+// Molecules are spaced down the page at a steady interval, alternating sides,
+// so short and long pages get the same density.
+const SPACING = 360;
+const kinds = ['ring', 'chain', 'branch', 'chain', 'ring', 'branch'];
+const rotations = [-12, 18, 30, 8, -20, -15, 22, -6];
+const scales = [1, 0.8, 0.7, 0.9, 0.75];
+const edges = ['-2%', '3%', '0%', '5%', '1%'];
+
+function placementsFor(height) {
+  const count = Math.max(3, Math.floor((height - 120) / SPACING));
+  const list = [];
+  for (let i = 0; i < count; i += 1) {
+    const top = 40 + i * SPACING + ((i * 137) % 120);
+    list.push({
+      m: kinds[i % kinds.length],
+      top,
+      side: i % 2 ? 'right' : 'left',
+      edge: edges[i % edges.length],
+      rotate: rotations[i % rotations.length],
+      scale: scales[i % scales.length],
+      delay: (i * 1.7) % 6,
+    });
+    // Every third row also gets a small molecule on the other side
+    if (i % 3 === 1) {
+      list.push({
+        m: 'branch',
+        top: top + 170,
+        side: i % 2 ? 'left' : 'right',
+        edge: edges[(i + 2) % edges.length],
+        rotate: rotations[(i + 3) % rotations.length],
+        scale: 0.6,
+        delay: (i * 2.3) % 6,
+      });
+    }
+  }
+  return list;
+}
 
 function offset([x1, y1], [x2, y2], d) {
   const len = Math.hypot(x2 - x1, y2 - y1) || 1;
@@ -49,7 +77,12 @@ function Molecule({ m }) {
   const { size, atoms, bonds, double } = molecules[m];
   const isDouble = (a, b) => double.some(([p, q]) => (p === a && q === b) || (p === b && q === a));
   return (
-    <svg viewBox={`-10 -10 ${size[0] + 20} ${size[1] + 20}`} width={size[0]} height={size[1]} fill='none'>
+    <svg
+      viewBox={`-10 -10 ${size[0] + 20} ${size[1] + 20}`}
+      className='bond-mol h-auto'
+      style={{ '--w': size[0] }}
+      fill='none'
+    >
       <g stroke='currentColor' strokeWidth='3' strokeLinecap='round'>
         {bonds.map(([a, b]) => {
           const p = atoms[a], q = atoms[b];
@@ -71,17 +104,29 @@ function Molecule({ m }) {
 }
 
 export default function BondBackdrop() {
+  const ref = useRef(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const observer = new ResizeObserver(([entry]) => setHeight(Math.round(entry.contentRect.height)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div aria-hidden='true' className='pointer-events-none absolute inset-0 overflow-hidden text-accent'>
-      {placements.map(({ m, delay, scale, rotate, ...pos }, i) => (
-        <div
-          key={i}
-          className='bond-float absolute opacity-[0.07]'
-          style={{ ...pos, animationDelay: `${-delay}s`, '--r': `${rotate}deg`, '--s': scale }}
-        >
-          <Molecule m={m} />
-        </div>
-      ))}
+    <div ref={ref} aria-hidden='true' className='pointer-events-none absolute inset-0 overflow-hidden text-accent'>
+      {height > 0 &&
+        placementsFor(height).map(({ m, top, side, edge, rotate, scale, delay }, i) => (
+          <div
+            key={i}
+            className='bond-float absolute opacity-[0.09]'
+            style={{ top, [side]: edge, animationDelay: `${-delay}s`, '--r': `${rotate}deg`, '--s': scale }}
+          >
+            <Molecule m={m} />
+          </div>
+        ))}
     </div>
   );
 }

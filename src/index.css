@@ -115,4 +115,9 @@ button:focus-visible,
   @media (prefers-reduced-motion: reduce) {
     .bond-float { animation: none; }
   }
+  /* Molecules are smaller on phones so they stay at the edges */
+  .bond-mol { width: calc(var(--w) * 0.6px); }
+  @media (min-width: 768px) {
+    .bond-mol { width: calc(var(--w) * 1px); }
+  }
 }
